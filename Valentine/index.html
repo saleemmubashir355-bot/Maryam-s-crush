@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💘</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PAGE 1: Main Valentine Question -->
+    <div class="page active" id="page1">
+        <div class="page-indicator">1/6</div>
+        <h1>Will You Be My Valentine? 💝</h1>
+        <div class="hearts">💖 💕 💗 💓 💞</div>
+        
+        <img class="cat-image" src="https://i.pinimg.com/originals/e9/13/b0/e913b0c5d0e3f4b1c0e7c5f5d5e5f5e5.gif" alt="Cute cat with heart">
+        
+        <p>My heart beats only for you! 💗</p>
+        <p>Every moment with you feels magical ✨</p>
+        <p>So... what's your answer? 👉👈</p>
+        
+        <div class="buttons-container">
+            <button class="yes-btn" id="yesBtn">YES! 🥰</button>
+            <button class="no-btn" id="noBtn">No 😢</button>
+        </div>
+    </div>
+    
+    <!-- PAGE 2: Flirt Lines -->
+    <div class="page" id="page2">
+        <div class="page-indicator">2/6</div>
+        <button class="back-btn" onclick="goToPage(1)">← Back</button>
+        <h2>Flirt Lines Just For You! 😘</h2>
+        <div class="hearts">💋 😘 💌</div>
+        
+        <p>Pick a line to melt their heart!</p>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>✨ "Are you a magician? Because whenever I look at you, everyone else disappears."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>💖 "If you were a vegetable, you'd be a cute-cumber!"</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>🌹 "Do you have a map? I keep getting lost in your eyes."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>🔥 "Is your name Google? Because you have everything I've been searching for."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>💫 "If kisses were snowflakes, I'd send you a blizzard."</p>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="option-btn" onclick="goToPage(3)">Next → Love Messages 💌</button>
+            <button class="option-btn" onclick="goToPage(4)">Skip to Games 🎮</button>
+        </div>
+    </div>
+    
+    <!-- PAGE 3: Love Messages -->
+    <div class="page" id="page3">
+        <div class="page-indicator">3/6</div>
+        <button class="back-btn" onclick="goToPage(2)">← Back</button>
+        <h2>Sweet Love Messages 💌</h2>
+        <div class="hearts">💝 💘 💞</div>
+        
+        <p>Click any message to copy it!</p>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>💕 "You're the missing piece to my puzzle. With you, I feel complete."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>🌟 "Every love story is beautiful, but ours is my favorite."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>🌙 "I fell in love with you because of the million things you never knew you were doing."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>🌈 "You're my today and all of my tomorrows."</p>
+        </div>
+        
+        <div class="flirt-line" onclick="copyToClipboard(this)">
+            <p>🎶 "If I had a flower for every time I thought of you, I could walk in my garden forever."</p>
+        </div>
+        
+        <div class="love-meter">
+            <div class="love-fill" id="loveFill"></div>
+        </div>
+        <p id="loveText">Our Love Meter: <span id="lovePercent">0%</span></p>
+        
+        <button class="option-btn" onclick="increaseLove()">Increase Love Meter ❤️</button>
+        
+        <div class="buttons-container">
+            <button class="option-btn" onclick="goToPage(4)">Next → Games 🎮</button>
+        </div>
+    </div>
+    
+    <!-- PAGE 4: Mini Games -->
+    <div class="page" id="page4">
+        <div class="page-indicator">4/6</div>
+        <button class="back-btn" onclick="goToPage(3)">← Back</button>
+        <h2>Valentine Games 🎮</h2>
+        <div class="hearts">🎯 🎲 🎨</div>
+        
+        <p>Pick a game to play together!</p>
+        
+        <div class="game-container">
+            <div class="game-card" onclick="startGame('truth')">
+                🤫<br>Truth or Dare
+            </div>
+        </div>
+        
+        <div id="gameContent">
+            <!-- Game content will appear here -->
+        </div>
+        
+        <div class="buttons-container">
+            <button class="option-btn" onclick="goToPage(5)">Next → Surprise 🎁</button>
+        </div>
+    </div>
+    
+    <!-- PAGE 5: Date Planner -->
+    <div class="page" id="page5">
+        <div class="page-indicator">5/6</div>
+        <button class="back-btn" onclick="goToPage(4)">← Back</button>
+        <h2>Plan Your Perfect Date! 💑</h2>
+        <div class="hearts">🍽️ 🎬 🌳</div>
+        
+        <p>Choose your dream date ideas:</p>
+        
+        <div class="buttons-container">
+            <button class="option-btn" onclick="selectDate('candlelight')">🕯️ Romantic Candlelight Dinner</button>
+            <button class="option-btn" onclick="selectDate('movie')">🎬 Movie Marathon Night</button>
+            <button class="option-btn" onclick="selectDate('picnic')">🌳 Sunset Picnic</button>
+            <button class="option-btn" onclick="selectDate('stargaze')">⭐ Stargazing Adventure</button>
+            <button class="option-btn" onclick="selectDate('cooking')">👩‍🍳 Cook Together</button>
+            <button class="option-btn" onclick="selectDate('dance')">💃 Midnight Dance Party</button>
+        </div>
+        
+        <div id="dateResult" style="margin-top: 30px; padding: 20px; background: #ffccd5; border-radius: 15px; display: none;">
+            <h3>Your Perfect Date! 💖</h3>
+            <p id="dateDetails"></p>
+            <button class="option-btn" onclick="shareDate()">📱 Share This Date Plan</button>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="option-btn" onclick="goToPage(6)">Final Page → 💝</button>
+        </div>
+    </div>
+    
+    <!-- PAGE 6: Final Celebration -->
+    <div class="page" id="page6">
+        <div class="page-indicator">6/6</div>
+        <button class="back-btn" onclick="goToPage(5)">← Back</button>
+        <h2>You're My Perfect Valentine! 🎉💘</h2>
+        <div class="hearts">🥂 🎊 🎇</div>
+        
+        <img class="cat-image" src="https://i.pinimg.com/originals/28/0c/c8/280cc8b5b7e69c9b0b7b5f5c5e5f5e5e.gif" alt="Celebration">
+        
+        <div class="flirt-line">
+            <p>💝 "To the world, you may be one person, but to me, you are the world."</p>
+        </div>
+        
+        <p>Thank you for saying YES! 🥰</p>
+        <p>This Valentine's Day will be magical because of YOU! ✨</p>
+        <p>Here's a virtual gift for you! 🎁</p>
+        
+        <div class="buttons-container">
+            <button class="option-btn" onclick="goToPage(7)">💌 Special for Maryam →</button>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: linear-gradient(45deg, #ff3366, #ff758c); color: white; border-radius: 15px;">
+            <h3>Our Love Certificate 🏆</h3>
+            <p>This certifies that you are the</p>
+            <p style="font-size: 2.5rem; font-weight: bold;">BEST VALENTINE EVER! 💖</p>
+            <p>Date: <span id="currentDate"></span></p>
+        </div>
+    </div>
+
+    <!-- PAGE 7: Special Page for Maryam -->
+    <div class="page" id="page7">
+        <div class="page-indicator">7/7</div>
+        <button class="back-btn" onclick="goToPage(6)">← Back</button>
+        <h2>For You, Maryam 💕</h2>
+        <div class="hearts">👼 💖 ✨</div>
+        
+        <p style="font-size: 1.8rem; font-weight: bold; color: #ff3366;">I am waiting for you... and I'm loyal to you 💙</p>
+        
+        <div class="flirt-line">
+            <p>🌹 Maryam, you are the most beautiful thing that ever happened to me.</p>
+        </div>
+        
+        <div class="flirt-line">
+            <p>💫 My heart belongs to you, today and forever.</p>
+        </div>
+        
+        <div class="flirt-line">
+            <p>🌟 I promise to be loyal, to love you deeply, and to always be by your side.</p>
+        </div>
+        
+        <div class="flirt-line">
+            <p>💝 Every moment with you is a blessing, and I thank God for you every single day.</p>
+        </div>
+        
+        <div class="flirt-line">
+            <p>✨ You make my world brighter just by being in it. I love you more than words can say.</p>
+        </div>
+        
+        <div class="flirt-line">
+            <p>❤️ Maryam, I see my forever in your eyes. Will you let me spend it with you?</p>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #ff9a9e, #fad0c4); border-radius: 20px; border: 5px solid #ff3366;">
+            <p style="font-size: 1.9rem; color: #5a3d5c; font-weight: bold;">💌 A Message From My Heart 💌</p>
+            <p style="font-size: 1.5rem; color: #5a3d5c; line-height: 1.8; margin-top: 15px;">
+                Maryam, my love for you is not just a feeling, it's a promise. You deserve someone who will love you completely and stay loyal forever. That someone is me. I swear on my heart that you will always have my loyalty, my trust, and my unconditional love. You are my person, my soulmate, my everything. I love you with all my heart! 💕
+            </p>
+        </div>
+        
+        <div class="buttons-container" style="margin-top: 40px;">
+            <button class="option-btn" onclick="declareLove()">💖 I Love You Too!</button>
+            <button class="option-btn" onclick="sendSpecialMessage()">�Sorry I Rejected You</button>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #ffccd5; border-radius: 15px; text-align: center;">
+            <p style="font-size: 1.6rem; color: #ff3366; font-weight: bold;">Forever Yours 💘</p>
+            <p style="font-size: 1.3rem; color: #5a3d5c;">With all my love and loyalty ❤️</p>
+        </div>
+    </div>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <script>
+        // Page navigation
+        function goToPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            
+            // Create hearts animation
+            createHearts(10);
+        }
+        
+        // No button run away effect (for page 1)
+        const noBtn = document.getElementById('noBtn');
+        const buttonsContainer = document.querySelector('#page1 .buttons-container');
+        let runAwayCount = 0;
+        const messages = [
+            "Are you sure? 🥺",
+            "Really sure? 😢",
+            "Think again! 💔",
+            "Please? 🙏",
+            "Don't do this! 😭",
+            "I'm gonna cry... 😭",
+            "You're breaking my heart! 💔",
+            "Last chance! 😟"
+        ];
+        
+        noBtn.addEventListener('mouseover', function() {
+            runAwayCount++;
+            
+            // Change button text
+            const messageIndex = (runAwayCount - 1) % messages.length;
+            noBtn.textContent = messages[messageIndex];
+            
+            // Get container dimensions
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate new position
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 20;
+            
+            // Random position
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            // Move button
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            
+            // Make button smaller
+            const scale = Math.max(0.6, 1 - (runAwayCount * 0.05));
+            noBtn.style.transform = `scale(${scale})`;
+            
+            createHearts(2);
+        });
+        
+        // Yes button click
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            // Disable No button
+            noBtn.classList.add('no-disabled');
+            noBtn.style.cursor = 'not-allowed';
+            noBtn.textContent = "She said YES! 💖";
+            
+            // Celebrate!
+            createHearts(50);
+            document.body.style.background = "linear-gradient(135deg, #ffc3a0, #ffafbd)";
+            
+            // Go to next page after 2 seconds
+            setTimeout(() => {
+                goToPage(2);
+            }, 2000);
+        });
+        
+        // Copy to clipboard function
+        function copyToClipboard(element) {
+            const text = element.querySelector('p').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                // Show feedback
+                const originalHTML = element.innerHTML;
+                element.innerHTML = '<p>✅ Copied to clipboard!</p>';
+                element.style.background = 'linear-gradient(45deg, #4CAF50, #8BC34A)';
+                
+                setTimeout(() => {
+                    element.innerHTML = originalHTML;
+                    element.style.background = '';
+                }, 1500);
+            });
+            
+            createHearts(5);
+        }
+        
+        // Love meter functionality
+        let lovePercent = 0;
+        function increaseLove() {
+            if (lovePercent < 100) {
+                lovePercent += 10;
+                if (lovePercent > 100) lovePercent = 100;
+                
+                document.getElementById('loveFill').style.width = `${lovePercent}%`;
+                document.getElementById('lovePercent').textContent = `${lovePercent}%`;
+                
+                // Change text based on percentage
+                const loveText = document.getElementById('loveText');
+                if (lovePercent <= 30) {
+                    loveText.innerHTML = `Our Love Meter: <span id="lovePercent">${lovePercent}%</span> ❤️`;
+                } else if (lovePercent <= 60) {
+                    loveText.innerHTML = `Our Love Meter: <span id="lovePercent">${lovePercent}%</span> 💖`;
+                } else if (lovePercent <= 90) {
+                    loveText.innerHTML = `Our Love Meter: <span id="lovePercent">${lovePercent}%</span> 💕`;
+                } else {
+                    loveText.innerHTML = `Our Love Meter: <span id="lovePercent">${lovePercent}%</span> 💘 TRUE LOVE!`;
+                }
+                
+                createHearts(10);
+            }
+        }
+        
+        // Games functionality
+        function startGame(gameType) {
+            const gameContent = document.getElementById('gameContent');
+            let html = '';
+            
+            switch(gameType) {
+                case 'memory':
+                    html = `
+                        <h3>🧠 Memory Game</h3>
+                        <p>Find matching pairs of hearts!</p>
+                        <div class="memory-game" id="memoryGame">
+                            <div class="memory-card" data-value="1">?</div>
+                            <div class="memory-card" data-value="1">?</div>
+                            <div class="memory-card" data-value="2">?</div>
+                            <div class="memory-card" data-value="2">?</div>
+                            <div class="memory-card" data-value="3">?</div>
+                            <div class="memory-card" data-value="3">?</div>
+                            <div class="memory-card" data-value="4">?</div>
+                            <div class="memory-card" data-value="4">?</div>
+                        </div>
+                        <button class="option-btn" onclick="resetMemoryGame()">Reset Game</button>
+                    `;
+                    break;
+                    
+                case 'truth':
+                    const truths = [
+                        "What's your most romantic memory?",
+                        "What first attracted you to me?",
+                        "What's your favorite thing about us?",
+                        "Where would you take me on a dream date?",
+                        "What's your favorite love song?"
+                    ];
+                    const dares = [
+                        "Send me a virtual kiss! 💋",
+                        "Write a short love poem! 📝",
+                        "Do a silly romantic dance! 💃",
+                        "Sing a line from a love song! 🎵",
+                        "Share your favorite memory of us! 💖"
+                    ];
+                    html = `
+                        <h3>🤫 Truth or Dare</h3>
+                        <div style="display: flex; gap: 20px; justify-content: center; margin: 20px;">
+                            <button class="option-btn" onclick="showTruthDare('truth')">Truth</button>
+                            <button class="option-btn" onclick="showTruthDare('dare')">Dare</button>
+                        </div>
+                        <div id="truthDareResult" style="padding: 20px; background: #ffccd5; border-radius: 15px; margin: 20px;"></div>
+                    `;
+                    break;
+                    
+                case 'quiz':
+                    html = `
+                        <h3>❓ Love Quiz</h3>
+                        <p>How well do you know your partner?</p>
+                        <button class="option-btn" onclick="showQuizQuestion()">Start Quiz</button>
+                        <div id="quizResult" style="margin-top: 20px;"></div>
+                    `;
+                    break;
+                    
+                default:
+                    html = `<h3>🎮 ${gameType.charAt(0).toUpperCase() + gameType.slice(1)} Game</h3>
+                           <p>Game coming soon! In the meantime, here are some hearts for you! 💖</p>`;
+            }
+            
+            gameContent.innerHTML = html;
+            createHearts(5);
+        }
+        
+        function showTruthDare(type) {
+            const truths = [
+                "کیا تم بھی مجھ سے پیار کرتی ہو؟ 💕"
+            ];
+            const dares = [
+                "مجھے کال کر کے 'I love you' بولو ابھی! 📞💖"
+            ];
+            
+            const resultDiv = document.getElementById('truthDareResult');
+            if (type === 'truth') {
+                const randomTruth = truths[Math.floor(Math.random() * truths.length)];
+                resultDiv.innerHTML = `<p>${randomTruth}</p>`;
+            } else {
+                const randomDare = dares[Math.floor(Math.random() * dares.length)];
+                resultDiv.innerHTML = `<p>${randomDare}</p>`;
+            }
+            
+            createHearts(3);
+        }
+        
+        // Date planner
+        function selectDate(dateType) {
+            const dateDetails = document.getElementById('dateDetails');
+            const dateResult = document.getElementById('dateResult');
+            
+            const datePlans = {
+                'candlelight': "🕯️ A romantic candlelight dinner with soft music, delicious food, and intimate conversation under the stars.",
+                'movie': "🎬 A cozy movie marathon with popcorn, blankets, and all your favorite romantic comedies.",
+                'picnic': "🌳 A beautiful sunset picnic in the park with a basket full of treats and a view to remember.",
+                'stargaze': "⭐ A magical stargazing adventure with telescopes, warm blankets, and hot chocolate.",
+                'cooking': "👩‍🍳 A fun cooking session together where you prepare a special meal and enjoy it with love.",
+                'dance': "💃 A private midnight dance party with your favorite songs and lots of laughter."
+            };
+            
+            dateDetails.innerHTML = datePlans[dateType] || "A special date just for the two of you!";
+            dateResult.style.display = 'block';
+            
+            createHearts(10);
+        }
+        
+        function shareDate() {
+            alert("📱 Date plan copied! Share it with your Valentine! 💖");
+            createHearts(15);
+        }
+        
+        // Final page functions
+        function playMusic() {
+            alert("🎵 Playing: 'Perfect' by Ed Sheeran (in your heart!) 💖");
+            createHearts(20);
+        }
+        
+        function sendVirtualKiss() {
+            alert("💋 Mwah! A virtual kiss has been sent to your Valentine! 💖");
+            createHearts(30);
+        }
+        
+        // Special functions for Maryam's page
+        function declareLove() {
+            const message = "Maryam, I LOVE YOU! Forever and always! I have your heart, my loyalty, and my soul!";
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/923265825731?text=${encodedMessage}`, '_blank');
+            createHearts(80);
+        }
+        
+        function sendSpecialMessage() {
+            const message = "I rejected you 😢";
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/923265825731?text=${encodedMessage}`, '_blank');
+            createHearts(50);
+        }
+        
+        // Create floating hearts
+        function createHearts(count) {
+            const floatingHearts = document.getElementById('floatingHearts');
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.classList.add('heart');
+                
+                // Random position
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.opacity = Math.random() * 0.5 + 0.5;
+                
+                // Random animation
+                const duration = Math.random() * 3 + 2;
+                heart.style.animationDuration = duration + 's';
+                
+                floatingHearts.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    if (heart.parentElement) heart.remove();
+                }, duration * 1000);
+            }
+        }
+        
+        // Set current date on certificate
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Create initial hearts
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => createHearts(1), i * 300);
+        }
+        
+        // Touch support for mobile
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            this.dispatchEvent(new Event('mouseover'));
+        });
+    </script>
+</body>
+</html>
